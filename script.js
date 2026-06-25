@@ -54,31 +54,31 @@ async function getSongs() {
     return songs;
 }
 
-async function main(){
+// async function main(){
     
-    let songs = await getSongs();
-    console.log(songs);
+//     let songs = await getSongs();
+//     console.log(songs);
 
-    var audio = new Audio(songs[0]);
-    audio.play();
+//     var audio = new Audio(songs[0]);
+//     audio.play();
 
-    audio.addEventListener("loadeddata", ()=>{
-        let duration = audio.duration;
-        console.log(duration, audio.currentSrc, audio.currentTime)
-    })
-}
-
-
-music[0].classList.add("none");
+//     audio.addEventListener("loadeddata", ()=>{
+//         let duration = audio.duration;
+//         console.log(duration, audio.currentSrc, audio.currentTime)
+//     })
+// }
 
 
-playbtn.forEach(btn =>{
-    btn.addEventListener('click', ()=>{
-        main();
-        music[0].classList.remove("none");
-    })
-})
+// music[0].classList.add("none");
 
-cancelbtn[0].addEventListener("click", ()=>{
-    music[0].classList.add("none");
-})  
+
+// playbtn.forEach(btn =>{
+//     btn.addEventListener('click', ()=>{
+//         main();
+//         music[0].classList.remove("none");
+//     })
+// })
+
+// cancelbtn[0].addEventListener("click", ()=>{
+//     music[0].classList.add("none");
+// })  
