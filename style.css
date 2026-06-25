@@ -296,15 +296,15 @@ nav ul li{
     background: rgba(255, 255, 255, 0.3);
 }
 
-.music{
-    /* border: 2px solid red; */
+/* .music{
+    border: 2px solid red;
     border-radius: 20px;
     position: fixed;
     z-index: 11;
     top: 20%;
     left: 45%;
     padding: 2rem 5rem 5rem 5rem;
-    /* -webkit-text-stroke: 0.3px black; */
+    -webkit-text-stroke: 0.3px black;
     height: 62%;
     background: linear-gradient(90deg,rgba(107, 201, 73, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(107, 202, 126, 1) 57%, rgba(210, 240, 194, 1) 100%);
 }
@@ -312,7 +312,7 @@ nav ul li{
 .music img{
     height: 15rem;
     border-radius: 20px;
-}
+} */
 
 .playbar{
     /* border: 2px solid red; */
