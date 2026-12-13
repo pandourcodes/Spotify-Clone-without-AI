@@ -1,50 +1,84 @@
-const files = document.querySelector('#files');
-const audio = document.querySelector('#audio');
-const track = document.querySelector('#track');
-const queue = document.querySelector('#queue');
-const panel = document.querySelector('#queue-panel');
-const feedback = document.querySelector('#feedback');
-let playlist = [];
-let selected = -1;
-let objectUrl;
+document.querySelectorAll('.card-wrapper').forEach(wrapper => {
+    const cards = wrapper.querySelector('.cards');
+    wrapper.querySelector('.arrow.leftArr').addEventListener('click', () => {
+        cards.scrollLeft -= 560;
+    });
+    wrapper.querySelector('.arrow.rightArr').addEventListener('click', () => {
+        cards.scrollLeft += 560;
+    });
+});
 
-function select(index, play = false) {
-  if (objectUrl) URL.revokeObjectURL(objectUrl);
-  const file = playlist[index];
-  selected = index;
-  objectUrl = URL.createObjectURL(file);
-  audio.src = objectUrl;
-  track.textContent = file.name;
-  feedback.textContent = '';
-  for (const [position, button] of Array.from(queue.querySelectorAll('button')).entries()) {
-    button.setAttribute('aria-current', String(position === selected));
-  }
-  if (play) audio.play().catch(() => {
-    if (selected === index) feedback.textContent = 'Press Play to try this file.';
-  });
+
+// -----------------------------------------------------
+
+scrollArea = document.querySelector(".scroller-left");
+
+function mouseEnter(){
+    scrollArea.classList.add("scroll");
 }
 
-files.addEventListener('change', () => {
-  const added = Array.from(files.files);
-  if (!added.length) return;
-  for (const file of added) {
-    const index = playlist.push(file) - 1;
-    const item = document.createElement('li');
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = file.name;
-    button.addEventListener('click', () => select(index, true));
-    item.append(button);
-    queue.append(item);
-  }
-  panel.hidden = false;
-  if (selected === -1) select(0);
-  files.value = '';
-});
+function mouseLeave() {
+    scrollArea.classList.remove("scroll");
+}
 
-audio.addEventListener('ended', () => {
-  if (selected + 1 < playlist.length) select(selected + 1, true);
-});
-audio.addEventListener('error', () => {
-  feedback.textContent = 'This file could not be played. Try another audio format.';
-});
+
+scrollArea.addEventListener('mouseenter', mouseEnter);
+scrollArea.addEventListener('mouseleave', mouseLeave);
+
+document.querySelectorAll(".item2").forEach(item => {
+    item.insertAdjacentHTML("afterbegin", `
+        <img src="play.svg" class="play">
+    `);
+}); 
+
+playbtn = document.querySelectorAll(".play");
+music = document.getElementsByClassName("music");
+cancelbtn = document.getElementsByClassName("cross");
+
+// -----------------------------------------------------
+async function getSongs() {
+    let a = await fetch("http://127.0.0.1:5500/mp3/");
+    let response = await a.text();
+    let div = document.createElement("div");
+    div.innerHTML = response;
+    let as = div.getElementsByTagName("a");
+    let songs = [];
+    for (let index = 0; index < as.length; index++) {
+        const element = as[index];
+        if(element.href.endsWith(".mp3")){
+            songs.push(element.href);
+        }
+    }
+    
+
+    return songs;
+}
+
+// async function main(){
+    
+//     let songs = await getSongs();
+//     console.log(songs);
+
+//     var audio = new Audio(songs[0]);
+//     audio.play();
+
+//     audio.addEventListener("loadeddata", ()=>{
+//         let duration = audio.duration;
+//         console.log(duration, audio.currentSrc, audio.currentTime)
+//     })
+// }
+
+
+// music[0].classList.add("none");
+
+
+// playbtn.forEach(btn =>{
+//     btn.addEventListener('click', ()=>{
+//         main();
+//         music[0].classList.remove("none");
+//     })
+// })
+
+// cancelbtn[0].addEventListener("click", ()=>{
+//     music[0].classList.add("none");
+// })  
